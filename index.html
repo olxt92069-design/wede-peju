@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1d1d1d">
+<title>Transaksi - Riwayat Withdraw</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="header">
+<button class="back-button" type="button" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 18L9 12L15 6"></path></svg></button>
+<h1>Transaksi</h1>
+<button class="support-button" type="button" aria-label="Customer Service"><svg viewBox="0 0 24 24"><path d="M4 13V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V13"></path><path d="M4 13H6C7.1 13 8 13.9 8 15V17C8 18.1 7.1 19 6 19H5C4.45 19 4 18.55 4 18V13Z"></path><path d="M20 13H18C16.9 13 16 13.9 16 15V17C16 18.1 16.9 19 18 19H19C19.55 19 20 18.55 20 18V13Z"></path></svg></button>
+</header>
+<main class="content">
+<div class="dropdown-wrapper">
+<button class="dropdown-button large" type="button"><span id="transactionTypeText">Withdraw</span><svg class="arrow" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9"></path></svg></button>
+<div class="dropdown-menu" id="transactionTypeMenu">
+<button data-value="withdraw">Withdraw</button><button data-value="deposit">Deposit</button><button data-value="transfer">Transfer</button>
+</div></div>
+<div class="filter-row">
+<div class="dropdown-wrapper">
+<button class="dropdown-button" type="button"><span id="dateFilterText">60 Hari Terakh</span><svg class="arrow" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9"></path></svg></button>
+<div class="dropdown-menu" id="dateFilterMenu">
+<button data-value="7">7 Hari Terakhir</button><button data-value="30">30 Hari Terakhir</button><button data-value="60">60 Hari Terakhir</button><button data-value="all">Semua</button>
+</div></div>
+<div class="dropdown-wrapper">
+<button class="dropdown-button" type="button"><span id="statusFilterText">Semua Status</span><svg class="arrow" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9"></path></svg></button>
+<div class="dropdown-menu" id="statusFilterMenu">
+<button data-value="all">Semua Status</button><button data-value="Berhasil">Berhasil</button><button data-value="Pending">Pending</button><button data-value="Gagal">Gagal</button>
+</div></div>
+</div>
+<div class="table-header"><div>Pay Method</div><div>Jumlah(Rp) / State</div></div>
+<section id="transactionList" class="transaction-list"></section>
+<div id="emptyState" class="empty-state">Tidak lagi</div>
+</main>
+</div>
+
+<!-- ADMIN DUMMY MODE: hanya aktif jika URL memakai ?admin=1 -->
+<div id="adminOverlay" class="admin-overlay">
+  <div class="admin-panel">
+    <div class="admin-title">
+      <div>
+        <strong>Admin Dummy</strong>
+        <small>LOCAL / DEMO ONLY</small>
+      </div>
+      <button id="adminClose" class="admin-close">×</button>
+    </div>
+
+    <div class="admin-actions">
+      <button id="adminAdd" class="admin-btn admin-primary">+ Tambah</button>
+      <button id="adminReset" class="admin-btn">Reset</button>
+      <button id="adminClear" class="admin-btn admin-danger">Hapus Semua</button>
+    </div>
+
+    <div id="adminEditor"></div>
+    <div id="adminItems"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
